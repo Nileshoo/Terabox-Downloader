@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+pyrogram
+tgcrypto
+motor
+python-dotenv
+aiohttp
+teraboxdl
+requests
+dnspython
+pydantic
+jinja2
