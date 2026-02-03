@@ -1,0 +1,20 @@
+services:
+  terabox-bot:
+    build: .
+    container_name: terabox-bot
+    restart: unless-stopped
+    environment:
+      API_ID: "${API_ID}"
+      API_HASH: "${API_HASH}"
+      BOT_TOKEN: "${BOT_TOKEN}"
+      REDIS_URL: "${REDIS_URL}"
+      REDIS_TOKEN: "${REDIS_TOKEN}"
+      PRIVATE_CHAT_ID: "${PRIVATE_CHAT_ID}"
+      BOT_USERNAME: "${BOT_USERNAME}"
+      RAPIDAPI_KEY: "${RAPIDAPI_KEY}"
+      COOKIE: "${COOKIE}"
+      ADMINS: "${ADMINS}"
+      FORCE_LINK: "${FORCE_LINK}"
+      PUBLIC_EARN_API: "${PUBLIC_EARN_API}"
+      ANTISPAM_SECONDS: "${ANTISPAM_SECONDS}"
+      TOKEN_REGEN_SECONDS: "${TOKEN_REGEN_SECONDS}"

@@ -1,0 +1,36 @@
+services:
+  - type: worker
+    name: terabox-bot
+    env: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    envVars:
+      - key: API_ID
+        sync: false
+      - key: API_HASH
+        sync: false
+      - key: BOT_TOKEN
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: REDIS_TOKEN
+        sync: false
+      - key: PRIVATE_CHAT_ID
+        sync: false
+      - key: BOT_USERNAME
+        sync: false
+      - key: RAPIDAPI_KEY
+        sync: false
+      - key: COOKIE
+        sync: false
+      - key: ADMINS
+        sync: false
+      - key: FORCE_LINK
+        sync: false
+      - key: PUBLIC_EARN_API
+        sync: false
+      - key: ANTISPAM_SECONDS
+        sync: false
+      - key: TOKEN_REGEN_SECONDS
+        sync: false
