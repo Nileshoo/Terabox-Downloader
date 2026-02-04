@@ -1,5 +1,5 @@
 import re
-from urllib.parse import parse_qs, urlparse, quote, unquote
+from urllib.parse import parse_qs, urlparse, quote, unquote, urlunparse
 import requests
 
 from config import COOKIE, RAPIDAPI_KEY
@@ -22,7 +22,35 @@ def extract_surl_from_url(url):
     return surl[0] if surl else False
 
 
+def _normalize_terabox_url(url: str) -> str:
+    try:
+        parsed = urlparse(url)
+    except Exception:
+        return url
+
+    host = parsed.netloc.lower()
+    if host in ("1024terabox.com", "www.1024terabox.com"):
+        host = "1024tera.com"
+    elif host in ("teraboxshare.com", "www.teraboxshare.com"):
+        host = "terabox.com"
+
+    if host == parsed.netloc:
+        return url
+
+    return urlunparse(
+        (
+            parsed.scheme,
+            host,
+            parsed.path,
+            parsed.params,
+            parsed.query,
+            parsed.fragment,
+        )
+    )
+
+
 def get_data(url):
+    url = _normalize_terabox_url(url)
     # Extract file code from URL for validation
     file_code = extract_code_from_url(url)
     if not file_code:
