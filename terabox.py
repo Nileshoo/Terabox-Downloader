@@ -130,17 +130,13 @@ def get_data(url):
             actual_size = int(headers["content-length"])
         except ValueError:
             actual_size = size_bytes
+
         if size_bytes > 0 and actual_size > 0:
             size_diff = abs(actual_size - size_bytes) / max(size_bytes, actual_size)
             if size_diff > 0.1:
                 print(f"File size mismatch: API={size_bytes}, Actual={actual_size}")
                 return False
         size_bytes = actual_size
-    except Exception as e:
-        print(f"Failed to get file size from HEAD request: {e}")
-        # If we can't verify size, reject to avoid wrong downloads
-        if size_bytes <= 0:
-            return False
 
     stream_url = structure.get("stream_url")
 
