@@ -1,9 +1,0 @@
-aiogram
-aiohttp
-aiohttp[speedups]
-pillow
-hachoir
-requests
-redis
-humanreadable
-upstash-redis

@@ -1,204 +1,114 @@
-<<<<<<< ours
-# TeraBox Downloader & Player Bot
+<h1 align="center" id="title">Terabox Downloader Bot</h1>
 
-A Telegram Bot built with Python (Pyrogram + FastAPI) that allows users to download and stream videos from TeraBox links. Features include a manual premium system (QR payment), daily free limits, and an admin panel.
+<p align="center"><img src="https://socialify.git.ci/r0ld3x/terabox-downloader-bot/image?description=1&descriptionEditable=A%20high%20level%20telegram%20bot%20written%20in%20Python%20for%20downloading%20files%20from%20Terabox%20using%20the%20Terabox%20API%20&font=Jost&forks=1&issues=1&language=1&name=1&owner=1&pattern=Overlapping%20Hexagons&pulls=1&stargazers=1&theme=Auto" alt="project-image"></p>
 
-## Features
+### A telegram bot for downloading terabox videos fastly
 
-- 🎥 **TeraBox Downloader**: Extracts direct download links and video metadata.
-- ▶️ **Online Streaming**: Stream videos directly bypassing TeraBox ads (using a proxy).
-- 📅 **Daily Limits**: Free users get 3 downloads/streams per day.
-- 💎 **Premium System**: Manual QR payment & admin approval workflow.
-- 👮‍♂️ **Admin Panel**: Manage users, approve payments, and view stats.
+## Features:
 
-## Prerequisites
+- Stop downloading
+- Token system
+- Token Regenration after 1 hour
+- 1 minute anti spam
+- Download videos fastly
+- Fast
+- Easy to update
 
-- Python 3.9+
-- MongoDB (Atlas or Local)
-- Telegram Bot Token (from @BotFather)
-- Terraform API ID & Hash (from my.telegram.org)
-- **TeraBox Cookies** (`ndus` and `lang`)
+## **Table of Contents**
 
-## Installation
+1.  Getting Started
+2.  Installation Steps
+3.  Commands
+4.  Admins Commands
+5.  🍰 Guidelines
 
-1. **Clone the repository**:
-   ```bash
-   git clone https://github.com/yourusername/terabox-bot.git
-   cd terabox-bot
-   ```
+## **Getting Started**
 
-2. **Install dependencies**:
-=======
-# Terabox Telegram Bot (Streaming + Download)
+To get started with the bot, you'll need to install the required dependencies and configure the bot with your own API credentials.
 
-Production-ready Telegram bot built with **aiogram**, **FastAPI**, **PostgreSQL**, **Redis**, **Celery**, and **FFmpeg-ready** infrastructure. The bot validates Terabox links, delegates processing to a dedicated service module, and offers streaming/downloading with free & premium tiers.
+## Dependencies
 
-> **Disclaimer**: This project processes only publicly accessible Terabox links. Do not use it for DRM-protected or private content.
+- Python 3.11
+- <a href="https://github.com/aiogram/aiogram">aiogram</a> library
+- Redis
 
-## ✅ Features
-- **Free & Premium tiers** with daily limits and fast/slow processing.
-- **Streaming & Download** options (direct link + Telegram sharing).
-- **Queue system** using Celery for high load.
-- **Usage tracking & history**
-- **Favorites list**
-- **Admin broadcast** and basic admin APIs
-- **Rate limiting, anti-spam filters, link validation**
+## 🛠️ Installation Steps:
 
-## 📁 Project Structure
-```
-app/
-├── api/
-│   ├── routes/
-│   │   ├── admin.py
-│   │   ├── health.py
-│   │   ├── payments.py
-│   │   └── terabox.py
-│   ├── deps.py
-│   └── __init__.py
-├── bot/
-│   ├── handlers/
-│   │   ├── account.py
-│   │   ├── admin.py
-│   │   ├── favorites.py
-│   │   ├── help.py
-│   │   ├── links.py
-│   │   ├── start.py
-│   │   ├── status.py
-│   │   └── upgrade.py
-│   ├── middlewares/
-│   │   ├── rate_limit.py
-│   │   └── spam.py
-│   ├── keyboards.py
-│   └── main.py
-├── core/
-│   ├── config.py
-│   └── logging.py
-├── db/
-│   ├── base.py
-│   ├── models.py
-│   └── session.py
-├── schemas/
-│   ├── payment.py
-│   ├── terabox.py
-│   └── user.py
-├── services/
-│   ├── backend_api.py
-│   ├── downloads.py
-│   ├── limits.py
-│   ├── payments.py
-│   ├── streaming.py
-│   ├── tasks.py
-│   └── terabox/
-│       ├── client.py
-│       └── processor.py
-├── utils/
-│   ├── time.py
-│   └── validators.py
-├── celery_app.py
-└── main.py
-```
+<p>1. <a href="https://www.python.org/downloads/">Download latest version of python</a></p>
+<p>2. <a href="https://github.com/r0ld3x/terabox-downloader-bot/archive/refs/heads/main.zip">Download this repo</a></p>
 
-## ⚙️ Setup
-1. **Copy environment**
-   ```bash
-   cp .env.example .env
-   ```
-2. Update `.env` values.
-3. Install dependencies:
->>>>>>> theirs
-   ```bash
-   pip install -r requirements.txt
-   ```
+<p>3. Unzip and open terminal in that folder</p>
 
-<<<<<<< ours
-3. **Configure Environment**:
-   - Rename `.env.example` to `.env`.
-   - Fill in the details:
-     ```env
-     API_ID=12345
-     API_HASH=abcdef...
-     BOT_TOKEN=12345:ABCDEF...
-     MONGO_URI=mongodb+srv://...
-     TERABOX_COOKIE_NDUS=...
-     TERABOX_COOKIE_LANG=en
-     ADMIN_IDS=12345678,87654321
-     BASE_URL=http://your-server-ip:8000
-     ```
-
-4. **Verify Assets**:
-   - Ensure `assets/qr.png` exists (replace with your own payment QR code).
-
-## Running the Bot
-
-Start the server (this runs both the Bot and the Streaming API):
-
-```bash
-python -m server.main
-```
-
-The bot will start causing polling, and the API will listen on port 8000.
-
-## Usage
-
-1. **Send Link**: Paste a TeraBox link in the bot.
-2. **Download**: Click "Download" to get the link.
-3. **Stream**: Click "Watch Online" to get a streamable URL.
-4. **Premium**: Send `/premium` to see plans. Pay via QR and send the screenshot.
-5. **Admin**: Admins receive the screenshot and can Approve/Reject via buttons.
-
-## Deployment
-
-Deploy on **VPS**, **Heroku**, or **Render**.
-- Ensure `python -m server.main` is the start command.
-- Set environment variables in your hosting provider's dashboard.
-
-## Project Structure
+<p>4. Download requirement's</p>
 
 ```
-/
-├── bot/             # Telegram Bot Logic (Pyrogram)
-├── server/          # FastAPI Server & Streaming Proxy
-├── database/        # MongoDB Models & Connection
-├── assets/          # Static assets (QR code)
-├── config.py        # Configuration Loader
-├── requirements.txt # Dependencies
-└── README.md        # Documentation
-```
-=======
-## 🚀 Run the API
-```bash
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+pip install -r requirements.txt
 ```
 
-## 🤖 Run the Telegram Bot
-```bash
-python -m app.bot.main
+<p>5. Set environment variables</p>
+
+Required:
+
+- `BOT_TOKEN`
+- `WEBHOOK_URL`
+- `REDIS_URL`
+- `REDIS_TOKEN`
+- `PRIVATE_CHAT_ID`
+- `BOT_USERNAME`
+- `RAPIDAPI_KEY`
+
+Optional:
+
+- `COOKIE`
+- `ADMINS` (comma-separated user IDs)
+- `FORCE_LINK`
+- `PUBLIC_EARN_API`
+- `WEBHOOK_PATH`
+- `WEBHOOK_SECRET`
+- `ANTISPAM_SECONDS`
+- `TOKEN_REGEN_SECONDS`
+
+Note:
+- `WEBHOOK_URL` should be your public base URL (for Render: `https://<service>.onrender.com`)
+- `WEBHOOK_PATH` defaults to `/webhook`
+- On Render, you can also use the built-in `RENDER_EXTERNAL_URL` as `WEBHOOK_URL`
+
+### Get terabox cookie:
+
+1. Login in terabox with premium account
+2. Open any terabox link and watch the video below
+
+https://github.com/r0ld3x/terabox-downloader-bot/assets/77254818/1b68e6ae-715f-4778-845e-4b696762ea93
+
+<p>6. start the bot</p>
+
+```
+python main.py
 ```
 
-## 🧰 Run Celery Worker
-```bash
-celery -A app.celery_app.celery_app worker --loglevel=info
+## Cloud Deploy (Docker)
+
+Build and run:
+
 ```
+docker build -t terabox-bot .
+docker run --rm -e BOT_TOKEN=... -e WEBHOOK_URL=... -e REDIS_URL=... -e REDIS_TOKEN=... -e PRIVATE_CHAT_ID=... -e BOT_USERNAME=... -e RAPIDAPI_KEY=... terabox-bot
+```
+## **Commands**
 
-## 📦 Database (PostgreSQL)
-Schema includes:
-- `users`
-- `usage_logs`
-- `payments`
-- `favorites`
+The bot's commands are defined in `bot.py` and `main.py`. The available commands are:
 
-## 🔐 Admin API (Basic)
-Protected with `X-Admin-Token` header matching admin Telegram IDs.
+- `/start`: Start the bot
+- `/gen`: Generate api
+- Send a link to start downloading it.
 
-- `/admin/users`
-- `/admin/payments`
-- `/admin/usage`
-- `/admin/ban/{user_id}`
-- `/admin/unban/{user_id}`
-- `/admin/limits/{user_id}?limit=10`
+## **Admins Commands**
 
-## ⚠️ Notes
-- **Bot does not scrape Terabox directly.** All link processing is handled by the `TeraboxProcessor` service layer and exposed via FastAPI.
-- Premium upgrades are mockable via `/upgrade`, you can integrate payment provider callbacks in `services/payments.py`.
+The admin bot's commands are defined in `bot.py`. The available commands are:
 
->>>>>>> theirs
+- `/remove`:
+- `/removeall`: Remove all downloaded videos which are saved in local
+
+## 🍰 Guidelines:
+
+Use at own risk. I am not responsible for break of any Terms and conditions of any companies and businesses.

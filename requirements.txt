@@ -1,29 +1,9 @@
-<<<<<<< ours
-fastapi
-uvicorn[standard]
-pyrogram
-tgcrypto
-motor
-python-dotenv
+aiogram
 aiohttp
-teraboxdl
+aiohttp[speedups]
+pillow
+hachoir
 requests
-dnspython
-pydantic
-jinja2
-=======
-aiogram==3.4.1
-fastapi==0.110.0
-uvicorn==0.27.1
-pydantic==2.6.4
-pydantic-settings==2.2.1
-SQLAlchemy==2.0.27
-asyncpg==0.29.0
-redis==5.0.1
-aioredis==2.0.1
-celery==5.3.6
-python-dotenv==1.0.1
-httpx==0.26.0
-python-multipart==0.0.9
-loguru==0.7.2
->>>>>>> theirs
+redis
+humanreadable
+upstash-redis
