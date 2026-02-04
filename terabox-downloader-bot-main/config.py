@@ -36,9 +36,11 @@ def _get_int_list(name, default=""):
     return values
 
 
-API_ID = _get_int("API_ID", required=True)  # api id
-API_HASH = _get_env("API_HASH", required=True)  # api hash
 BOT_TOKEN = _get_env("BOT_TOKEN", required=True)  # bot token
+WEBHOOK_URL = _get_env("WEBHOOK_URL", default=os.getenv("RENDER_EXTERNAL_URL"), required=True)
+WEBHOOK_PATH = _get_env("WEBHOOK_PATH", default="/webhook")
+WEBHOOK_SECRET = _get_env("WEBHOOK_SECRET", default="")
+PORT = _get_int("PORT", default="10000")
 
 # REDIS
 REDIS_URL = _get_env("REDIS_URL", required=True)  # redis host uri

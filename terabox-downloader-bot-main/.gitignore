@@ -1,11 +1,10 @@
+.env
 *.pyc
+__pycache__/
 *.session
-*.zip
+*.session-journal
 *.mp4
 *.mkv
-*.session-journal
-__pycache__
-login.txt
-*.txt
-*.ipynb
+*.zip
 env/
+.venv/

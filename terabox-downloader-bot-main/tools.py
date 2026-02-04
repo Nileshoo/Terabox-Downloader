@@ -8,7 +8,7 @@ from urllib.parse import parse_qs, urlparse
 
 import requests
 from PIL import Image
-from telethon import TelegramClient
+from aiogram import Bot
 
 from config import BOT_USERNAME, PUBLIC_EARN_API
 from redis_db import set_key
@@ -82,9 +82,10 @@ def convert_seconds(seconds: int):
     return f"{s}s"
 
 
-async def is_user_on_chat(bot: TelegramClient, chat_id: int, user_id: int):
+async def is_user_on_chat(bot: Bot, chat_id: int, user_id: int):
     try:
-        return await bot.get_permissions(chat_id, user_id)
+        member = await bot.get_chat_member(chat_id, user_id)
+        return member.status not in ("left", "kicked")
     except Exception:
         return False
 

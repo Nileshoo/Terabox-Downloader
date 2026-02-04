@@ -4,9 +4,10 @@ services:
     container_name: terabox-bot
     restart: unless-stopped
     environment:
-      API_ID: "${API_ID}"
-      API_HASH: "${API_HASH}"
       BOT_TOKEN: "${BOT_TOKEN}"
+      WEBHOOK_URL: "${WEBHOOK_URL}"
+      WEBHOOK_PATH: "${WEBHOOK_PATH}"
+      WEBHOOK_SECRET: "${WEBHOOK_SECRET}"
       REDIS_URL: "${REDIS_URL}"
       REDIS_TOKEN: "${REDIS_TOKEN}"
       PRIVATE_CHAT_ID: "${PRIVATE_CHAT_ID}"

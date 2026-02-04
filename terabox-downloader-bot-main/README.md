@@ -29,7 +29,7 @@ To get started with the bot, you'll need to install the required dependencies an
 ## Dependencies
 
 - Python 3.11
-- <a href="https://github.com/LonamiWebs/Telethon">telethon</a> library
+- <a href="https://github.com/aiogram/aiogram">aiogram</a> library
 - Redis
 
 ## 🛠️ Installation Steps:
@@ -49,9 +49,8 @@ pip install -r requirements.txt
 
 Required:
 
-- `API_ID`
-- `API_HASH`
 - `BOT_TOKEN`
+- `WEBHOOK_URL`
 - `REDIS_URL`
 - `REDIS_TOKEN`
 - `PRIVATE_CHAT_ID`
@@ -64,8 +63,15 @@ Optional:
 - `ADMINS` (comma-separated user IDs)
 - `FORCE_LINK`
 - `PUBLIC_EARN_API`
+- `WEBHOOK_PATH`
+- `WEBHOOK_SECRET`
 - `ANTISPAM_SECONDS`
 - `TOKEN_REGEN_SECONDS`
+
+Note:
+- `WEBHOOK_URL` should be your public base URL (for Render: `https://<service>.onrender.com`)
+- `WEBHOOK_PATH` defaults to `/webhook`
+- On Render, you can also use the built-in `RENDER_EXTERNAL_URL` as `WEBHOOK_URL`
 
 ### Get terabox cookie:
 
@@ -80,17 +86,13 @@ https://github.com/r0ld3x/terabox-downloader-bot/assets/77254818/1b68e6ae-715f-4
 python main.py
 ```
 
-```
-python bot.py
-```
-
 ## Cloud Deploy (Docker)
 
 Build and run:
 
 ```
 docker build -t terabox-bot .
-docker run --rm -e API_ID=... -e API_HASH=... -e BOT_TOKEN=... -e REDIS_URL=... -e REDIS_TOKEN=... -e PRIVATE_CHAT_ID=... -e BOT_USERNAME=... -e RAPIDAPI_KEY=... terabox-bot
+docker run --rm -e BOT_TOKEN=... -e WEBHOOK_URL=... -e REDIS_URL=... -e REDIS_TOKEN=... -e PRIVATE_CHAT_ID=... -e BOT_USERNAME=... -e RAPIDAPI_KEY=... terabox-bot
 ```
 ## **Commands**
 
