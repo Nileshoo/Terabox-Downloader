@@ -3,6 +3,7 @@ import os
 
 from aiohttp import web
 from aiogram import Bot, Dispatcher
+from aiogram.client.default import DefaultBotProperties
 from aiogram.webhook.aiohttp_server import SimpleRequestHandler, setup_application
 
 from bot import router
@@ -36,7 +37,7 @@ async def healthz(_request: web.Request):
 
 
 def main():
-    bot = Bot(BOT_TOKEN, parse_mode="Markdown")
+    bot = Bot(BOT_TOKEN, default=DefaultBotProperties(parse_mode="Markdown"))
     dp = Dispatcher()
     dp.include_router(router)
     dp.startup.register(on_startup)
