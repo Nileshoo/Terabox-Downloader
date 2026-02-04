@@ -2,7 +2,7 @@ import re
 from urllib.parse import parse_qs, urlparse, quote, unquote
 import requests
 
-from config import RAPIDAPI_KEY
+from config import COOKIE, RAPIDAPI_KEY
 from tools import extract_code_from_url, get_formatted_size
 
 
@@ -83,8 +83,14 @@ def get_data(url):
 
     # Get accurate file size from download link with stricter validation
     actual_size = size_bytes
+    cookie_headers = {"Cookie": COOKIE} if COOKIE else {}
     try:
-        head_response = requests.head(download_link, timeout=10, allow_redirects=True)
+        head_response = requests.head(
+            download_link,
+            timeout=10,
+            allow_redirects=True,
+            headers=cookie_headers if COOKIE else None,
+        )
         if head_response.status_code >= 400:
             head_response = None
     except Exception:
@@ -94,7 +100,13 @@ def get_data(url):
     headers = {}
     if head_response is None:
         try:
-            with requests.get(download_link, stream=True, timeout=10, allow_redirects=True) as resp:
+            with requests.get(
+                download_link,
+                stream=True,
+                timeout=10,
+                allow_redirects=True,
+                headers=cookie_headers if COOKIE else None,
+            ) as resp:
                 if resp.status_code >= 400:
                     print(f"Download link returned status: {resp.status_code}")
                     return False
