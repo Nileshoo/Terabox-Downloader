@@ -22,6 +22,34 @@ def extract_surl_from_url(url):
     return surl[0] if surl else False
 
 
+_TERABOX_DOMAIN_MAP = {
+    "1024terabox.com": "1024tera.com",
+    "www.1024terabox.com": "1024tera.com",
+    "1024tera.co": "1024tera.com",
+    "www.1024tera.co": "1024tera.com",
+    "teraboxshare.com": "terabox.com",
+    "www.teraboxshare.com": "terabox.com",
+    "teraboxlink.com": "terabox.com",
+    "www.teraboxlink.com": "terabox.com",
+    "teraboxurl.com": "terabox.com",
+    "www.teraboxurl.com": "terabox.com",
+    "teraboxsharefile.com": "terabox.com",
+    "www.teraboxsharefile.com": "terabox.com",
+    "terasharelink.com": "terabox.com",
+    "www.terasharelink.com": "terabox.com",
+    "terasharefile.com": "terabox.com",
+    "www.terasharefile.com": "terabox.com",
+    "terashareus.com": "terabox.com",
+    "www.terashareus.com": "terabox.com",
+    "teraboxapp.com": "terabox.com",
+    "www.teraboxapp.com": "terabox.com",
+    "terabox.fun": "terabox.com",
+    "www.terabox.fun": "terabox.com",
+    "4funbox.co": "4funbox.com",
+    "www.4funbox.co": "4funbox.com",
+}
+
+
 def _normalize_terabox_url(url: str) -> str:
     try:
         parsed = urlparse(url)
@@ -29,10 +57,7 @@ def _normalize_terabox_url(url: str) -> str:
         return url
 
     host = parsed.netloc.lower()
-    if host in ("1024terabox.com", "www.1024terabox.com"):
-        host = "1024tera.com"
-    elif host in ("teraboxshare.com", "www.teraboxshare.com"):
-        host = "terabox.com"
+    host = _TERABOX_DOMAIN_MAP.get(host, host)
 
     if host == parsed.netloc:
         return url
